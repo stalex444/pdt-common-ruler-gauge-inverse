@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: "Integral recovery in a cubic–quartic tensor order and the period 15 obstruction"
+  description: >-
+    Work in the integral power basis of Z[r,q] with r³ = r+1 and q⁴ = q+1.
+    Put U = rq, E = U¹⁵, W = r³(q−1)/q⁴ and T = r¹⁷(q−1)³/q⁵.
+    The additive lattice generated from 1 under E and W is given by three
+    rowwise congruences. It has index 4096, whereas each of the pairs
+    (E,T), (W,T) and (U,W) generates the entire lattice. At every modulus m
+    the exact minimum number of labels separating the residual classes is
+    gcd(4,m)³ gcd(2,m)⁶. Replacing 15 by any natural p, all words in Uᵖ and W
+    lose their nonconstant quartic coordinates modulo two exactly when 15
+    divides p. We verify the multiplication actions and two converse identities
+    for the motivating real functions.
+  authors: ["Stephanie Alexander"]
+  responsible_maintainers: ["Stephanie Alexander"]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT, math.RA]
+  msc2020: ["11R04", "11R21", "13B25", "68V20"]
+sources:
+  - title: "Integral recovery in a cubic–quartic tensor order and the period 15 obstruction"
+    type: original-proof
+    relationship: other
+    location: "README.md, Challenge.lean and Solution.lean in the IntegralOrders project"
+    note: >-
+      The proof and certificates are developed in this project. The exact
+      special-case calculation carries no priority claim.
+  - title: "Three Gauge Couplings on a Common Ruler"
+    authors: ["Stephanie Alexander"]
+    type: other
+    relationship: background
+    location: "https://github.com/stalex444/pdt-common-ruler-gauge-inverse/blob/b971cf53f38173ad0b037a3fc9acb80f7d636e51/GAUGE_APPLICATION.md"
+    note: "The real functions A, W and S are the starting data. The integral normalization and generated lattice are studied here."
+  - title: "On the smallest number of generators and the probability of generating an algebra"
+    authors: ["Rostyslav V. Kravchenko","Marcin Mazur","Bogdan V. Petrenko"]
+    type: paper
+    id: "arXiv:1001.2873"
+    location: "https://arxiv.org/abs/1001.2873"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Context for testing generation of free finite-rank algebras over orders. No theorem of this paper is needed by the proof."
+related_formalizations:
+  - id: "https://github.com/stalex444/pdt-common-ruler-gauge-inverse/tree/b971cf53f38173ad0b037a3fc9acb80f7d636e51"
+    relationship: other
+    note: "The earlier rational parametrization question lives in the parent project. This project studies exact integral generation at algebraic parameters. It imports none of the earlier proofs."
+status:
+  scope: >-
+    Five statements in the explicit rank-twelve integral module and over the
+    reals. Generation is defined by additive closure with two endomorphisms.
+    Neither a maximum-order assertion nor any statement about a physical
+    gauge interaction or tensor cost is a target.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: Codex
+      tool_setup: >-
+        The assistant developed the mathematical argument, Lean statements,
+        proofs, metadata and explanation. Exact integer linear algebra in
+        Python with SymPy found the witness combinations. Lean checks the
+        vectors and all combinations in the kernel. Python is unnecessary
+        for formal verification.
+      prompting_notes: >-
+        Stephanie Alexander proposed studying information recovery from the
+        gauge formulas of her PDT program and requested a Palomar formalization.
+        The arithmetic questions and their proof were developed in that discussion.
+review:
+  status: self-assessed
+  notes: "Local Lean checks are described in VERIFICATION.md. No independent editorial review is claimed."
+fidelity:
+  divergences: >-
+    The order is represented in a fixed power basis. The statements use multiplication
+    operators verified by cleared identities. The quotient is exhibited by a complete
+    system of labels with a sharp cardinality bound, without invoking the number-field
+    identification of the order. The real converse is separate from integral generation.
+alignment:
+  namespace: GaugeOrders
+  statements:
+    - {source: "The two-generator lattice and its three integral completions", lean: "GaugeOrders.integral_classification", module: "Solution", status: "proved"}
+    - {source: "Exact correction alphabet at every modulus, including integral precision at zero", lean: "GaugeOrders.sharp_correction", module: "Solution", status: "proved"}
+    - {source: "Complete loss of nonconstant quartic coordinates modulo two", lean: "GaugeOrders.binary_period", module: "Solution", status: "proved"}
+    - {source: "The reduced actions equal the declared multiplication operators", lean: "GaugeOrders.operator_identification", module: "Solution", status: "proved"}
+    - {source: "Two converses for the gauge ratio on the positive branch", lean: "GaugeOrders.ratio_characterization", module: "Solution", status: "proved"}

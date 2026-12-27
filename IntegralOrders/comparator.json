@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GaugeOrders.integral_classification",
+    "GaugeOrders.sharp_correction",
+    "GaugeOrders.binary_period",
+    "GaugeOrders.operator_identification",
+    "GaugeOrders.ratio_characterization"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
